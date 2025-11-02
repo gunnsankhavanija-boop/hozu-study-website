@@ -1,0 +1,65 @@
+backend:
+  # ใช้ Git Gateway เพื่อให้ Netlify CMS สามารถเขียนข้อมูลกลับไปยัง GitHub/GitLab ได้
+  name: git-gateway
+  # *** แก้ไข: ใส่ชื่อ branch หลักของคุณ (ปกติคือ main หรือ master) ***
+  branch: main 
+
+# โฟลเดอร์สำหรับเก็บไฟล์รูปภาพ/มีเดียทั้งหมด
+media_folder: "images"
+# พาธสาธารณะสำหรับเข้าถึงรูปภาพ
+public_folder: "/images"
+
+# =========================================================
+# การตั้งค่าสำหรับจัดการเนื้อหา (Collections)
+# =========================================================
+collections:
+  # ---------------------------------------------------------
+  # A. จัดการตั้งค่าทั่วไปและโลโก้ (สำหรับหน้าเว็บทั้งหมด)
+  # ---------------------------------------------------------
+  - name: "site_settings"
+    label: "ตั้งค่าเว็บไซต์ & โลโก้"
+    # ข้อมูลจะถูกเก็บในไฟล์เดียว
+    files:
+      - label: "โลโก้และประกาศ"
+        name: "general"
+        # *หมายเหตุ*: ไฟล์นี้จะต้องถูกสร้างโดยคุณเองเพื่อเก็บค่าเริ่มต้น
+        file: "src/data/site_config.json"
+        fields:
+          - label: "โลโก้เว็บไซต์ (Hozu.jpg)"
+            name: "logo"
+            widget: "image"
+            default: "/images/Hozu.jpg"
+            hint: "อัปโหลดรูปโลโก้ใหม่ (เช่น Hozu.jpg)"
+          - label: "ข้อความประกาศสำคัญ"
+            name: "announcement_text"
+            widget: "string"
+            default: "**ทดลองใช้** (Trial Use) หากพบปัญหาหรือข้อเสนอแนะ โปรดแจ้งให้เราทราบ"
+          - label: "รูปภาพประกอบประกาศ"
+            name: "announcement_image"
+            widget: "image"
+            default: "/images/announce1.jpg"
+            hint: "อัปโหลดรูปภาพสำหรับประกาศ"
+
+  # ---------------------------------------------------------
+  # B. จัดการคอร์สเรียน (เพิ่ม/ลบ/แก้ไขคอร์ส)
+  # ---------------------------------------------------------
+  - name: "courses"
+    label: "จัดการคอร์สเรียน"
+    # ข้อมูลแต่ละคอร์สจะถูกเก็บเป็นไฟล์แยก (เช่น Markdown)
+    folder: "src/courses"
+    create: true # อนุญาตให้สร้างคอร์สใหม่ได้
+    slug: "{{slug}}"
+    fields:
+      - label: "ชื่อคอร์ส"
+        name: "title"
+        widget: "string"
+      - label: "วิดีโอ YouTube ID"
+        name: "youtube_id"
+        widget: "string"
+        hint: "ใส่เฉพาะ ID ท้าย URL (เช่น FoyThCMqAHQ)"
+      - label: "คำอธิบายคอร์ส"
+        name: "description"
+        widget: "text"
+      - label: "ลิงก์ Google Drive (เอกสาร)"
+        name: "drive_link"
+        widget: "string"

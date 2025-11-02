@@ -1,0 +1,307 @@
+/*
+ * การตั้งค่าพื้นฐานสำหรับ Dark Mode
+ */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #111111; /* พื้นหลังสีดำเข้ม */
+    color: #f0f0f0; /* สีขาวอ่อนสำหรับข้อความ */
+    line-height: 1.6;
+}
+
+/* ตั้งค่าให้ภาพทั้งหมดเป็นขาวดำ (Grayscale) ในธีมดำ */
+img {
+    filter: grayscale(100%) contrast(1.1);
+    -webkit-filter: grayscale(100%) contrast(1.1);
+    transition: filter 0.3s ease;
+}
+
+/* เมื่อเอาเมาส์ไปชี้ที่รูป ให้กลับมามีสี (Optional) */
+img:hover {
+    filter: none;
+    -webkit-filter: none;
+}
+
+h1, h2, h3 {
+    color: #ffffff; /* สีขาวบริสุทธิ์สำหรับหัวข้อ */
+    text-transform: uppercase;
+}
+
+/*
+ * แถบนำทาง (Navbar) - เน้นความคมชัด
+ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #000000; /* พื้นหลังสีดำสนิท */
+    border-bottom: 1px solid #333333; /* เส้นขอบด้านล่างสีเทาเข้ม */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 45px; /* ขนาดโลโก้ */
+    height: 45px;
+    margin-right: 12px;
+    filter: none; /* โลโก้ควรมีสีปกติ (ถ้าเป็นขาวดำอยู่แล้ว) */
+}
+
+.site-title {
+    font-size: 1.7em;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #aaaaaa;
+    margin-left: 25px;
+    padding: 8px 15px;
+    border-radius: 2px;
+    transition: color 0.3s, background-color 0.3s;
+    font-weight: 600;
+}
+
+.navbar nav a:hover {
+    color: #ffffff;
+    background-color: #333333;
+}
+
+.navbar nav a.active {
+    color: #ffffff;
+    border-bottom: 3px solid #ffffff; /* เน้นหน้าปัจจุบัน */
+}
+
+/*
+ * ปุ่มกด (Cooler Buttons) - สไตล์มินิมอล/คมชัด
+ */
+.modern-button {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease-in-out;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    text-decoration: none; /* สำหรับใช้กับ <a> */
+    margin-top: 15px;
+}
+
+.modern-button:hover {
+    background-color: #cccccc;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4); /* เงารอบปุ่ม */
+    transform: translateY(-2px);
+}
+
+/* ปุ่มรอง (Secondary/Link Button) */
+.secondary-button {
+    background: none;
+    color: #aaaaaa;
+    border: 1px solid #aaaaaa;
+    padding: 10px 20px;
+}
+.secondary-button:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+    background-color: #222222;
+    box-shadow: none;
+    transform: none;
+}
+
+/*
+ * ส่วนเนื้อหาหลัก
+ */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.intro-text {
+    font-size: 1.1em;
+    color: #bbbbbb;
+    margin-bottom: 40px;
+}
+
+/* ประกาศสำคัญ */
+.announcements {
+    margin-top: 50px;
+    padding: 30px;
+    background-color: #000000;
+    border: 2px solid #333333;
+}
+
+.announcement-item {
+    display: flex;
+    flex-direction: column; /* เปลี่ยนเป็นแนวตั้งเพื่อความเรียบง่าย */
+    align-items: center;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.announcement-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin-bottom: 15px;
+    border: 1px solid #444444;
+}
+
+.announcement-description {
+    font-style: normal;
+    font-size: 1.1em;
+    color: #ffffff;
+}
+
+/* ส่วนคอร์สเรียนหลัก */
+.main-course-section {
+    margin-top: 50px;
+    padding: 30px;
+    background-color: #222222; /* สีเทาเข้มกว่าพื้นหลัง */
+    border: 2px solid #ffffff; /* กรอบขาวคมชัด */
+    border-radius: 5px;
+}
+
+.course-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.course-header h2 {
+    font-size: 2em;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.course-info {
+    display: flex;
+    gap: 40px;
+}
+
+.video-container {
+    flex: 2;
+    background-color: #000;
+}
+
+.video-container iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* อัตราส่วน 16:9 สำหรับวิดีโอ */
+    border: none;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.course-details-panel {
+    flex: 1;
+    background-color: #333333;
+    padding: 20px;
+    border: 1px solid #555555;
+}
+
+.course-details-panel p {
+    color: #cccccc;
+    font-size: 0.95em;
+    margin-bottom: 15px;
+}
+
+.course-details-panel a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/*
+ * ส่วนท้าย (Footer)
+ */
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    background-color: #000000;
+    color: #555555;
+    font-size: 0.85em;
+    border-top: 1px solid #333333;
+}
+/* การ์ดคอร์สสำหรับหน้า courses.html */
+.course-list-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.course-card-detail {
+    background-color: #000000;
+    border: 1px solid #444444;
+    padding: 25px;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.course-card-detail h2 {
+    color: #ffffff;
+    border-bottom: 2px solid #555555;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.course-card-detail p {
+    color: #cccccc;
+    margin-bottom: 10px;
+}
+
+/* ส่วนสำหรับหน้า about.html */
+.instructor-profile {
+    margin-top: 40px;
+}
+
+.instructor-info-card {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    background-color: #000000;
+    border: 2px solid #555555;
+    padding: 30px;
+    border-radius: 5px;
+}
+
+.instructor-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%; /* ทำให้เป็นวงกลม */
+    object-fit: cover;
+    border: 3px solid #ffffff; /* กรอบสีขาวรอบรูป */
+    /* รูปภาพจะเป็นขาวดำตาม CSS หลัก */
+}
+
+.instructor-details {
+    flex-grow: 1;
+}
+
+.instructor-details h3 {
+    margin-top: 0;
+    color: #ffffff;
+    font-size: 1.8em;
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+}
+
+.instructor-role {
+    color: #aaaaaa;
+    font-style: italic;
+    margin-bottom: 20px;
+}

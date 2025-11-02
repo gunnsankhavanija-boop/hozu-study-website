@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hozu.study - หน้าหลัก</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script type="text/javascript" src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="โลโก้ Hozu.study" class="logo"> 
+            <span class="site-title">HOZU.STUDY TOGETHER</span>
+        </div>
+        <nav>
+            <a href="index.html" class="active">หน้าหลัก</a>
+            <a href="courses.html">คอร์สเรียน</a>
+            <a href="about.html">เกี่ยวกับผู้สอน</a>
+            
+            <div data-netlify-identity-button class="modern-button secondary-button" style="margin-top: 0; margin-left: 25px;"></div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>HOZU.STUDY - REPRODUCTION EDITION</h1>
+        <p class="intro-text">
+            แหล่งรวมความรู้ชีววิทยาเพื่อการเตรียมสอบอย่างมีประสิทธิภาพ เน้นเนื้อหาที่สำคัญและเข้าใจง่าย
+        </p>
+
+        <section class="announcements">
+            <h2>📢 สถานะการใช้งาน</h2>
+            <div class="announcement-item">
+                <img src="images/announce1.jpg" alt="รูปประกาศ" class="announcement-image">
+                <p class="announcement-description">**ทดลองใช้** (Trial Use) หากพบปัญหาหรือข้อเสนอแนะ โปรดแจ้งให้เราทราบทันทีเพื่อการพัฒนา</p>
+            </div>
+        </section>
+        
+        <section class="main-course-section">
+            <div class="course-header">
+                <h2>📚 Reproduction | Hozu.study Together📚</h2>
+                <a href="#video-player" class="modern-button">เริ่มดูวิดีโอทันที</a>
+            </div>
+            
+            <div class="course-info">
+                
+                <div class="video-container" id="video-player">
+                    <h3>🎬 วิดีโอหลักสูตร</h3>
+                    <iframe 
+                        src="https://www.youtube.com/embed/FoyThCMqAHQ" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="course-details-panel">
+                    <h3>🔗 ข้อมูลและเอกสาร</h3>
+                    <p>
+                        คอร์สเรียนชีววิทยาเรื่องการสืบพันธุ์ จัดทำขึ้นเพื่อให้ผู้เรียนสามารถทบทวนและทำความเข้าใจเนื้อหาได้ด้วยตนเอง
+                    </p>
+                    <p>
+                        **ดาวน์โหลดเอกสารประกอบการเรียน:**
+                        <a href="https://drive.google.com/drive/folders/1uzaJfsWZcXLE5XzuVMvALFJ1sjx0MYqi?usp=sharing" target="_blank" class="secondary-button modern-button">
+                            คลิกเพื่อเข้าถึง Google Drive
+                        </a>
+                    </p>
+                    <hr style="border-top: 1px solid #444; margin: 20px 0;">
+                    <p>
+                        **สอบถาม/แจ้งปัญหาเนื้อหา:**
+                        <br>หากพบปัญหาสามารถแจ้ง หรือ สอบถามข้อมูลเนื้อหาได้ที่
+                        <br>Ig:hozu.study หรือ hozuaei
+                        <br>ขอบคุณครับ
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Hozu.study Together. ALL RIGHTS RESERVED. | Designed for Netlify Deployment.</p>
+    </footer>
+    
+    <script>
+        if (window.netlifyIdentity) {
+            window.netlifyIdentity.on("init", user => {
+                if (!user) {
+                    // หากยังไม่ได้ล็อกอิน คุณอาจเพิ่มโค้ดที่นี่
+                    // เช่น หากต้องการให้ไปหน้าหลัก admin ทันที:
+                    // if (document.location.pathname === "/") {
+                    //     window.netlifyIdentity.open();
+                    // }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
